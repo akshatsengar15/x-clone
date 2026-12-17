@@ -735,3 +735,91 @@ a.trend:hover {
     height: 28px;
   }
 }
+
+
+
+/* dark mode */
+
+/* ===== Dark mode (default light rehta hai, toggle se dark) ===== */
+.theme-btn {
+  background: none;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+  color: var(--ink);
+  text-align: left;
+  width: fit-content;
+}
+
+input,
+textarea {
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] {
+  --bg: #000000;
+  --ink: #E7E9EA;
+  --border: #2F3336;
+  --muted: #71767B;
+  --hover: #080808;
+  color-scheme: dark;
+}
+
+[data-theme="dark"] .tabs,
+[data-theme="dark"] .page-head {
+  background: rgba(0, 0, 0, .7);
+}
+
+[data-theme="dark"] .card {
+  background: #16181C;
+  border-color: #16181C;
+}
+
+[data-theme="dark"] .search {
+  background: #202327;
+  color: var(--ink);
+}
+
+[data-theme="dark"] .search:focus {
+  background: var(--bg);
+}
+
+[data-theme="dark"] .avatar.big {
+  border-color: var(--bg);
+}
+
+[data-theme="dark"] .btn.outline {
+  background: var(--bg);
+  color: var(--ink);
+  border-color: #536471;
+}
+
+[data-theme="dark"] .new-posts {
+  background: var(--bg);
+}
+
+[data-theme="dark"] .auth-card input,
+[data-theme="dark"] .auth-card textarea,
+[data-theme="dark"] .edit-form input,
+[data-theme="dark"] .edit-form textarea {
+  background: transparent;
+  border-color: #536471;
+}
+
+[data-theme="dark"] .tabs button:hover {
+  background: rgba(231, 233, 234, .1);
+}
+
+[data-theme="dark"] a.trend:hover {
+  background: rgba(255, 255, 255, .04);
+}
+
+[data-theme="dark"] .profile-top {
+  background: linear-gradient(#16181C 0 60px, transparent 60px);
+}
+
+[data-theme="dark"] .post:hover,
+[data-theme="dark"] .urow:hover,
+[data-theme="dark"] .notif:hover {
+  background: rgba(255, 255, 255, .03);
+}

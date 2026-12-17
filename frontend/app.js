@@ -1,5 +1,6 @@
 const $ = (s, r = document) => r.querySelector(s);
 const app = $('#app');
+document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light';
 let me = null;
 let feedTab = 'foryou';
 let profileTab = 'posts';
@@ -18,6 +19,8 @@ const ICONS = {
   repost: '<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>',
   heart: '<path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/>',
   chart: '<path d="M5 21V10M12 21V3M19 21v-7"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon: '<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>',
   trash: '<path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"/>',
 };
 const icon = (n) => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg>`;
@@ -26,6 +29,10 @@ const avBg = (u) => {
   let h = 0;
   for (const c of String(u.handle || u.name || '?')) h = (h * 31 + c.charCodeAt(0)) % 360;
   return `background:hsl(${h} 65% 45%)`;
+};
+const themeBtnHtml = () => {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  return `${icon(dark ? 'sun' : 'moon')}<b>${dark ? 'Light mode' : 'Dark mode'}</b>`;
 };
 const cnt = (n) => (n ? n : '');
 
@@ -130,6 +137,7 @@ function renderShell(path) {
     return `<a class="nav-item ${active ? 'active' : ''}" href="#${href}">${icon(ic)}<b>${label}</b></a>`;
   }).join('')}
         <button class="btn post-btn" id="postBtn">Post</button>
+        <button class="nav-item theme-btn" id="themeBtn">${themeBtnHtml()}</button>
         <div class="user-pill" id="logout" title="Click to log out">
           <div class="avatar" style="${avBg(me)}">${initials(me)}</div>
           <div class="who"><b>${esc(me.name)}</b><span>@${esc(me.handle)}</span></div>
@@ -141,6 +149,12 @@ function renderShell(path) {
         <div class="card"><h3>What's happening</h3><div id="trends">Loading…</div></div>
       </aside>
     </div>`;
+  $('#themeBtn').onclick = () => {
+    const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t;
+    localStorage.setItem('theme', t);
+    $('#themeBtn').innerHTML = themeBtnHtml();
+  };
   $('#logout').onclick = () => { session.clear(); go('/login'); };
   $('#postBtn').onclick = () => { go('/home'); setTimeout(() => $('#composer') && $('#composer').focus(), 80); };
   $('#search').onkeydown = (e) => {
