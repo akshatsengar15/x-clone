@@ -572,3 +572,166 @@ a.trend:hover {
   font-size: 13px;
   margin-bottom: 6px;
 }
+
+
+/* additions2 */
+
+
+/* ===== UI polish ===== */
+.ic {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.nav-item {
+  gap: 18px;
+  transition: background .15s;
+}
+
+.nav-item .ic {
+  width: 26px;
+  height: 26px;
+}
+
+.nav-item.active .ic {
+  stroke-width: 2.8;
+}
+
+.post {
+  transition: background .15s;
+}
+
+.actions {
+  align-items: center;
+}
+
+.actions button,
+.actions .views {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  margin: -6px -8px;
+  border-radius: 999px;
+  transition: background .15s, color .15s;
+}
+
+.actions .views {
+  cursor: default;
+}
+
+.actions .a-blue:hover {
+  color: var(--blue);
+  background: rgba(29, 155, 240, .1);
+}
+
+.actions .a-green:hover {
+  color: #00BA7C;
+  background: rgba(0, 186, 124, .1);
+}
+
+.actions .a-pink:hover {
+  color: #F91880;
+  background: rgba(249, 24, 128, .1);
+}
+
+.actions .a-red:hover {
+  color: #F4212E;
+  background: rgba(244, 33, 46, .1);
+}
+
+.on-pink svg,
+.on-blue svg {
+  fill: currentColor;
+}
+
+.tabs button {
+  transition: background .15s;
+}
+
+.tabs button:hover {
+  background: rgba(15, 20, 25, .05);
+}
+
+.card {
+  border: 1px solid var(--border);
+}
+
+.search:focus {
+  outline: 2px solid var(--blue);
+  background: #fff;
+}
+
+.btn {
+  transition: filter .15s, transform .1s;
+}
+
+.btn:active {
+  transform: scale(.97);
+}
+
+.composer textarea::placeholder {
+  color: var(--muted);
+}
+
+.user-pill b {
+  font-size: 15px;
+}
+
+.post {
+  animation: fadeIn .25s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.new-posts {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background: #fff;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.new-posts:hover {
+  background: var(--hover);
+}
+
+.nicon {
+  color: var(--muted);
+}
+
+.nicon .ic {
+  width: 26px;
+  height: 26px;
+}
+
+.pinfo h2 {
+  font-size: 22px;
+}
+
+.trend b {
+  font-size: 15px;
+}
+
+@media (max-width:700px) {
+  .nav-item .ic {
+    width: 28px;
+    height: 28px;
+  }
+}
