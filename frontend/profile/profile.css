@@ -1,0 +1,12 @@
+.profile-top { display: flex; justify-content: space-between; align-items: flex-end; padding: 30px 16px 0; background: linear-gradient(var(--border) 0 60px, transparent 60px); }
+.avatar.big { width: 80px; height: 80px; font-size: 32px; border: 4px solid #fff; }
+.btn.outline { background: #fff; color: var(--ink); border: 1px solid #CFD9DE; }
+.pinfo { padding: 8px 16px 12px; }
+.pinfo h2 { margin: 0; font-size: 22px; }
+.counts { display: flex; gap: 16px; margin-top: 8px; }
+.edit-form { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.edit-form input, .edit-form textarea { padding: 10px; border: 1px solid #CFD9DE; border-radius: 6px; font: inherit; }
+[data-theme="dark"] .avatar.big { border-color: var(--bg); }
+[data-theme="dark"] .btn.outline { background: var(--bg); color: var(--ink); border-color: #536471; }
+[data-theme="dark"] .edit-form input, [data-theme="dark"] .edit-form textarea { background: transparent; border-color: #536471; }
+[data-theme="dark"] .profile-top { background: linear-gradient(#16181C 0 60px, transparent 60px); }

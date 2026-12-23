@@ -1,0 +1,3 @@
+.new-posts { display: block; width: 100%; padding: 12px; background: #fff; border: 0; border-bottom: 1px solid var(--border); color: var(--blue); font-size: 15px; font-weight: 600; cursor: pointer; }
+.new-posts:hover { background: var(--hover); }
+[data-theme="dark"] .new-posts { background: var(--bg); }

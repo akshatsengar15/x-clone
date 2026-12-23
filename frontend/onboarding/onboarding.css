@@ -1,0 +1,2 @@
+.follow-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.follow-list label { display: flex; gap: 6px; align-items: center; }

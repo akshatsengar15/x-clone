@@ -1,0 +1,6 @@
+/* login, signup aur onboarding ke liye */
+.auth-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.auth-card { width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 12px; }
+.auth-card input, .auth-card textarea { padding: 14px; border: 1px solid #CFD9DE; border-radius: 6px; font-size: 16px; font-family: inherit; }
+.auth-card input:focus, .auth-card textarea:focus { outline: 2px solid var(--blue); border-color: transparent; }
+[data-theme="dark"] .auth-card input, [data-theme="dark"] .auth-card textarea { background: transparent; border-color: #536471; }

@@ -1,0 +1,6 @@
+.notif { display: flex; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--border); color: var(--ink); }
+.notif:hover { background: var(--hover); }
+.nicon { font-size: 22px; width: 30px; text-align: center; color: var(--muted); }
+.nicon .ic { width: 26px; height: 26px; }
+.avatar.small { width: 28px; height: 28px; font-size: 13px; margin-bottom: 6px; }
+[data-theme="dark"] .notif:hover { background: rgba(255, 255, 255, .03); }
