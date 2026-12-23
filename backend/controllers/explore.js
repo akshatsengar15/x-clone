@@ -1,25 +1,33 @@
-const { store, publicUser, serializePost } = require('../store');
+const User = require('../models/User');
+const Post = require('../models/Post');
+const Notification = require('../models/Notification');
+const { wrap, publicUser, serializePosts } = require('../utils');
 
-exports.search = (req, res) => {
-  const q = (req.query.q || '').toLowerCase().replace(/^[@#]/, '').trim();
+exports.search = wrap(async (req, res) => {
+  const q = String(req.query.q || '').replace(/^[@#]/, '').trim();
   if (!q) return res.json({ users: [], posts: [] });
-  res.json({
-    users: store.users.filter((u) => u.handle && (u.handle.includes(q) || u.name.toLowerCase().includes(q))).map(publicUser),
-    posts: store.posts.filter((p) => p.text.toLowerCase().includes(q)).map((p) => serializePost(p, req.user.id)),
-  });
-};
+  // special characters ko escape karte hain taaki regex na toote
+  const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+  const users = await User.find({ handle: { $exists: true }, $or: [{ handle: re }, { name: re }] });
+  const posts = await Post.find({ text: re }).sort({ createdAt: -1 });
+  res.json({ users: users.map(publicUser), posts: await serializePosts(posts, req.user._id) });
+});
 
-// Count hashtag usage across all posts, return top 10
-exports.trends = (_req, res) => {
-  const counts = {};
-  store.posts.forEach((p) => p.hashtags.forEach((h) => (counts[h] = (counts[h] || 0) + 1)));
-  res.json(Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([tag, count]) => ({ tag, count })));
-};
+// sabse zyada use hone wale 10 hashtags
+exports.trends = wrap(async (_req, res) => {
+  const top = await Post.aggregate([
+    { $unwind: '$hashtags' },
+    { $group: { _id: '$hashtags', count: { $sum: 1 } } },
+    { $sort: { count: -1, _id: 1 } },
+    { $limit: 10 },
+  ]);
+  res.json(top.map((t) => ({ tag: t._id, count: t.count })));
+});
 
-exports.notifications = (req, res) => {
-  const list = store.notifications
-    .filter((n) => n.userId === req.user.id)
-    .sort((a, b) => b.createdAt - a.createdAt)
-    .map((n) => ({ ...n, from: publicUser(store.users.find((u) => u.id === n.fromId)) }));
-  res.json(list);
-};
+exports.notifications = wrap(async (req, res) => {
+  const list = await Notification.find({ user: req.user._id }).sort({ createdAt: -1 }).populate('from');
+  res.json(list.filter((n) => n.from).map((n) => ({
+    id: String(n._id), type: n.type, postId: n.post ? String(n.post) : null,
+    createdAt: n.createdAt, from: publicUser(n.from),
+  })));
+});
