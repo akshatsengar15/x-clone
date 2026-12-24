@@ -1,6 +1,7 @@
 const User = require('../models/User');
 const Post = require('../models/Post');
 const Notification = require('../models/Notification');
+const { replyAsAI } = require('../ai');
 const { wrap, hasId, findById, serializePosts, serializePost, extract, notify } = require('../utils');
 
 exports.feed = wrap(async (req, res) => {
@@ -20,7 +21,7 @@ const create = async (req, res, parent = null) => {
   if (parent) await notify(parent.author, 'reply', req.user._id, post._id);
   const mentioned = await User.find({ handle: { $in: post.mentions }, isAI: false });
   for (const u of mentioned) await notify(u._id, 'mention', req.user._id, post._id);
-  // TODO Stage 4: AI mention ho to LLM call karke reply add karna
+  await replyAsAI(post, req.user._id, notify);
   res.status(201).json(await serializePost(post, req.user._id));
 };
 
