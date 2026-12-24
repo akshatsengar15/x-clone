@@ -71,3 +71,6 @@ frontend/
 ## Auth note
 
 As allowed by the task, there is no JWT. The client sends the user id in the `x-user-id` header. This is not secure enough for a real application.
+
+## Demo Video
+[Watch the demo](https://drive.google.com/file/d/1Ne_3cl2s67ZJheYyelr6zjgHmBjvaBSa/view?usp=sharing)
